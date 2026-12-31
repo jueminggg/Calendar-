@@ -6,6 +6,7 @@ import MonthGrid from "@/components/calendar/MonthGrid";
 import TimeGridView from "@/components/calendar/TimeGridView";
 import EventModal from "@/components/calendar/EventModal";
 import ImportScreenshotModal from "@/components/calendar/ImportScreenshotModal";
+import ImportFileModal from "@/components/calendar/ImportFileModal";
 import CalendarSidebar from "@/components/calendar/CalendarSidebar";
 import type { CalendarEvent } from "@/components/calendar/types";
 import {
@@ -56,6 +57,7 @@ export default function CalendarPage() {
     null,
   );
   const [showImportModal, setShowImportModal] = useState(false);
+  const [showFileModal, setShowFileModal] = useState(false);
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState(false);
@@ -369,6 +371,12 @@ export default function CalendarPage() {
                             Import screenshot
                           </button>
                           <button
+                            onClick={() => (setMenuOpen(false), setShowFileModal(true))}
+                            className={menuItem}
+                          >
+                            Import calendar file
+                          </button>
+                          <button
                             onClick={() => (setMenuOpen(false), deleteAllNative())}
                             disabled={deleting}
                             className={`${menuItem} text-red-600 dark:text-red-400 disabled:opacity-50`}
@@ -446,6 +454,16 @@ export default function CalendarPage() {
           onClose={() => setModal(null)}
           onSaved={() => (setModal(null), load())}
           onDeleted={() => (setModal(null), load())}
+        />
+      )}
+
+      {showFileModal && (
+        <ImportFileModal
+          onClose={() => setShowFileModal(false)}
+          onImported={() => {
+            setShowFileModal(false);
+            load();
+          }}
         />
       )}
 
