@@ -128,10 +128,11 @@ const SHORT_SOURCE_LABELS: Record<string, string> = {
   APPLE: "iCloud",
 };
 
-/** e.g. "iCloud", "Google", "SS" (screenshot import), "Telegram", or "Manual" for a typed-in native event. */
+/** e.g. "iCloud", "Google", "SS" (screenshot import), "File" (.ics import), "Telegram", or "Manual" for a typed-in native event. */
 export function eventSourceTag(event: { source: string; importedVia?: string | null }): string {
   if (event.source === "NATIVE") {
     if (event.importedVia === "screenshot") return "SS";
+    if (event.importedVia === "ics") return "File";
     if (event.importedVia === "telegram") return "Telegram";
     if (event.importedVia === "todo") return "To-do";
     return "Manual";
@@ -143,6 +144,7 @@ export function eventSourceTag(event: { source: string; importedVia?: string | n
 export function eventSourceFullLabel(event: { source: string; importedVia?: string | null }): string {
   if (event.source === "NATIVE") {
     if (event.importedVia === "screenshot") return "Added from a screenshot";
+    if (event.importedVia === "ics") return "Added from a calendar file";
     if (event.importedVia === "telegram") return "Added via Telegram";
     if (event.importedVia === "todo") return "A time-blocked to-do";
     return "Manually added";
